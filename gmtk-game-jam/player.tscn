@@ -1,0 +1,55 @@
+[gd_scene load_steps=8 format=3 uid="uid://dkvwn6wb7avwb"]
+
+[ext_resource type="Script" uid="uid://3bfjbyullf5s" path="res://playertest1.gd" id="1_hqtel"]
+[ext_resource type="PackedScene" uid="uid://dkclwradlxxxw" path="res://3d-project-assets/player/simple_gun/gun_model.glb" id="1_ng0wg"]
+[ext_resource type="Script" uid="uid://cn1vwp0g73en4" path="res://camera_3d.gd" id="2_sweqy"]
+[ext_resource type="Texture2D" uid="uid://bflxhx10l65ga" path="res://3d-project-assets/player/reticle.png" id="3_i3pqv"]
+[ext_resource type="PackedScene" uid="uid://vixr2xjfwsj6" path="res://3d-project-assets/player/projectile/bullet_3d.tscn" id="4_hqtel"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pqb02"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ytgb6"]
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_hqtel")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_pqb02")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_ytgb6")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.575528, -0.280522)
+script = ExtResource("2_sweqy")
+base_fov = 114.905
+
+[node name="gun_model" parent="Camera3D" instance=ExtResource("1_ng0wg")]
+transform = Transform3D(-0.324195, 0, 0.0056475, 0, 0.324244, 0, -0.0056475, 0, -0.324195, 0.304394, -0.1841, -0.471987)
+visible = false
+
+[node name="Marker3D" type="Marker3D" parent="Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.310793, -0.181823, -0.736441)
+
+[node name="Reticle" type="TextureRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -19.0
+offset_right = 20.0
+offset_bottom = 19.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_i3pqv")
+expand_mode = 1
+
+[node name="Bullet3D" parent="." instance=ExtResource("4_hqtel")]
+transform = Transform3D(0.006479, -0.00068308, 0.999979, -0.000328603, 1, 0.00068522, -0.999979, -0.000333013, 0.00647884, 0.512739, 0.57036, -1.19703)
+visible = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="RiskMeterTimer" type="Timer" parent="."]

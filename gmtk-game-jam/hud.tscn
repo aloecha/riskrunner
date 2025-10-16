@@ -1,0 +1,51 @@
+[gd_scene load_steps=4 format=3 uid="uid://byseglftkrdn1"]
+
+[ext_resource type="Script" uid="uid://glwp4k7lwxay" path="res://hud.gd" id="1_37p78"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n2snw"]
+bg_color = Color(0.306923, 0.306923, 0.306923, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 2
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_37p78"]
+bg_color = Color(1, 0.233239, 0.134198, 1)
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_37p78")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -543.0
+offset_right = -960.0
+offset_bottom = -539.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 827.0
+offset_top = 16.0
+offset_right = -765.0
+offset_bottom = 43.0
+theme_override_styles/background = SubResource("StyleBoxFlat_n2snw")
+theme_override_styles/fill = SubResource("StyleBoxFlat_37p78")
+value = 10.0
+show_percentage = false

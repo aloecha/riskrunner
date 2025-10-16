@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://vixr2xjfwsj6"]
+
+[ext_resource type="PackedScene" uid="uid://4slilbfmb2xl" path="res://3d-project-assets/player/projectile/projectile_3d.tscn" id="1_1atte"]
+[ext_resource type="Script" uid="uid://ldg80r8r6r41" path="res://3d-project-assets/player/projectile/bullet_3d.gd" id="1_rs8lj"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_rs8lj"]
+
+[node name="Bullet3D" type="Area3D"]
+transform = Transform3D(0.00215429, 0.000640386, 0.399994, -2.30473e-05, 0.399999, -0.000640271, -0.399994, -1.95986e-05, 0.00215432, 0, 0, 0)
+script = ExtResource("1_rs8lj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(-0.985432, -0.000386627, -0.170072, 0.000157833, 0.999995, -0.00318783, 0.170072, -0.00316823, -0.985427, 0, 0, 0)
+shape = SubResource("SphereShape3D_rs8lj")
+
+[node name="Projectile3D" parent="." instance=ExtResource("1_1atte")]
