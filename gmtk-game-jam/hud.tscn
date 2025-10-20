@@ -38,7 +38,7 @@ layout_mode = 2
 [node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
 
-[node name="ProgressBar" type="ProgressBar" parent="."]
+[node name="ProgressBar_riskMeter" type="ProgressBar" parent="."]
 anchors_preset = 10
 anchor_right = 1.0
 offset_left = 827.0
